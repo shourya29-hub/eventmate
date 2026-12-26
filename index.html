@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>EventMate — Plan together, stay on track.</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="shell topbar">
+    <div class="brand"><span class="logo" aria-hidden="true">E</span><strong>EventMate</strong></div>
+    <span class="private"><i aria-hidden="true"></i> Local workspace</span>
+  </div>
+  <div class="shell intro">
+    <p class="eyebrow">YOUR EVENT, ORGANIZED</p>
+    <h1>Make the memories.<br><em>We'll track the details.</em></h1>
+    <p>Plan the occasion, manage RSVPs and keep every rupee accounted for.</p>
+    <div class="hero-actions"><a href="#event" class="button">Edit your event</a><button id="demo" class="button secondary" type="button">Try sample event</button></div>
+  </div>
+</header>
+<main class="shell">
+  <p id="storage-status" class="status" role="status" aria-live="polite"></p>
+  <section class="metrics" aria-label="Event summary">
+    <article class="metric"><span>Confirmed seats</span><strong id="confirmed">0</strong><small id="rsvp-detail">0 pending · 0 declined</small></article>
+    <article class="metric"><span>Expected collections</span><strong id="expected">₹0</strong><small>Confirmed attendees × fee</small></article>
+    <article class="metric"><span>Collected</span><strong id="collected">₹0</strong><small id="outstanding">₹0 outstanding</small></article>
+    <article class="metric"><span>Cash balance</span><strong id="balance">₹0</strong><small id="planned-balance">₹0 planned balance</small></article>
+  </section>
+  <section id="event" class="card">
+    <div class="section-title"><div><p class="eyebrow">01 / SETUP</p><h2>Event details</h2></div><span class="tag">Private by default</span></div>
+    <form id="event-form" class="fields event-fields">
+      <label>Event name<input id="event-name" name="name" maxlength="120" required placeholder="e.g. Community get-together"></label>
+      <label>Date<input name="date" type="date"></label>
+      <label>Start time<input name="startTime" type="time"></label>
+      <label>End time<input name="endTime" type="time"></label>
+      <label class="span-2">Venue<input name="venue" maxlength="160" placeholder="Venue or meeting point"></label>
+      <label>Fee per attendee (₹)<input name="fee" type="number" min="0" max="10000000" step=".01" value="0" required></label>
+      <label class="span-2">Invitation notes<textarea name="notes" rows="3" maxlength="600" placeholder="Dress code, what’s included, RSVP details…"></textarea></label>
+      <div class="form-actions"><button class="button" type="submit">Save details</button></div>
+    </form>
+  </section>
+  <section id="guests" class="card">
+    <div class="section-title"><div><p class="eyebrow">02 / PEOPLE</p><h2>Guest list & payments</h2></div><span id="guest-count" class="tag">0 groups</span></div>
+    <p class="muted">Use an individual name or group label. Only confirmed RSVPs count toward expected collections. Record money received separately, even if a guest later declines.</p>
+    <form id="guest-form" class="fields compact">
+      <label>Guest / group<input name="name" required maxlength="100" placeholder="Name or group"></label>
+      <label>Attendees<input name="seats" type="number" min="1" max="10000" value="1" step="1" required></label>
+      <label>RSVP<select name="rsvp"><option value="pending">Pending</option><option value="yes">Confirmed</option><option value="no">Declined</option></select></label>
+      <label>Paid (₹)<input name="paid" type="number" min="0" step=".01" max="10000000" value="0" required></label>
+      <div class="form-actions"><button class="button" id="guest-submit" type="submit">Add guest</button><button class="plain" id="guest-cancel" type="button" hidden>Cancel edit</button></div>
+    </form>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Guest</th><th scope="col">Seats</th><th scope="col">RSVP</th><th scope="col">Paid</th><th scope="col">Due</th><th scope="col">Actions</th></tr></thead><tbody id="guest-rows"></tbody></table></div>
+  </section>
+  <section id="budget" class="card">
+    <div class="section-title"><div><p class="eyebrow">03 / MONEY</p><h2>Expense tracker</h2></div><span id="expense-count" class="tag">0 expenses</span></div>
+    <div class="budget-summary"><p>Planned cost <strong id="planned-cost">₹0</strong></p><p>Paid cost <strong id="paid-cost">₹0</strong></p><p>Cost remaining <strong id="cost-remaining">₹0</strong></p></div>
+    <form id="expense-form" class="fields compact">
+      <label>Expense<input name="name" required maxlength="100" placeholder="e.g. Venue"></label>
+      <label>Planned (₹)<input name="planned" type="number" min="0" step=".01" max="10000000" required></label>
+      <label>Paid (₹)<input name="paid" type="number" min="0" step=".01" max="10000000" value="0" required></label>
+      <div class="form-actions"><button id="expense-submit" class="button" type="submit">Add expense</button><button id="expense-cancel" class="plain" type="button" hidden>Cancel edit</button></div>
+    </form>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Expense</th><th scope="col">Planned</th><th scope="col">Paid</th><th scope="col">Remaining</th><th scope="col">Actions</th></tr></thead><tbody id="expense-rows"></tbody></table></div>
+  </section>
+  <section class="card invitation" id="invitation">
+    <div class="section-title"><div><p class="eyebrow">04 / SHARE</p><h2>Invitation text</h2></div><button id="copy-invite" class="button tertiary" type="button">Copy invitation</button></div>
+    <p class="muted">A ready-to-share text preview using only your public event details. Guest names and payment records are never included.</p>
+    <textarea id="invite-text" readonly rows="8" aria-label="Invitation preview"></textarea>
+    <p id="copy-status" role="status" aria-live="polite" class="muted"></p>
+  </section>
+  <footer class="footer"><p>EventMate · Your data stays in this browser. Export a local backup before clearing site data.</p><div><button id="export" class="plain" type="button">Export JSON backup</button><button id="clear" type="button" class="plain danger">Clear workspace</button></div></footer>
+</main>
+</body>
+</html>
